@@ -11,25 +11,147 @@
 		<meta name="author" content="Darren Cattle"/>
 
 		<link rel="shortcut icon" href="favicon.ico">
-		<link rel="stylesheet" type="text/css" href="css/bootstrap.css"/>
-		<link rel="stylesheet" type="text/css" href="css/dc.css"/>
+		<style>
+			* {
+				box-sizing: border-box;
+			}
+
+			body {
+				margin: 0;
+				color: #222;
+				font-family: Arial, sans-serif;
+			}
+
+			.navbar {
+				background-color: #F82672;
+				padding: 0.75rem 1rem;
+			}
+
+			.navbar a {
+				color: #000;
+				margin-right: 1rem;
+				text-decoration: none;
+			}
+
+			.navbar a[aria-current="page"] {
+				font-weight: bold;
+				text-decoration: underline;
+			}
+
+			main {
+				max-width: 760px;
+				margin: 3rem auto;
+				padding: 0 1rem;
+			}
+
+			label {
+				display: block;
+				margin: 1rem 0 0.5rem;
+				font-weight: bold;
+			}
+
+			textarea,
+			select,
+			button {
+				font: inherit;
+			}
+
+			textarea {
+				width: 100%;
+				min-height: 220px;
+				padding: 0.75rem;
+				resize: vertical;
+			}
+
+			.controls {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: end;
+				gap: 0.75rem;
+				margin-top: 1rem;
+			}
+
+			.controls label {
+				margin: 0;
+			}
+
+			select,
+			button {
+				min-height: 2.5rem;
+				padding: 0.4rem 0.75rem;
+			}
+
+			button {
+				border: 0;
+				background: #F82672;
+				color: #000;
+				cursor: pointer;
+				font-weight: bold;
+			}
+
+			#status {
+				min-height: 1.5em;
+			}
+		</style>
 	</head>
 
 	<body>
 
-		<nav class="navbar navbar-fixed-top" style="background-color: #F82672">
-			<div class="container-fluid">
-				<div class="navbar-header">
-					<a class="navbar-brand" style="color: #000">Darren Cattle</a>
-				</div>
-				<ul class="nav navbar-nav">
-					<li class="active"><a href="index.html" class="black">Home</a></li>
-					<li><a href="tools.html" class="black">Tools</a></li>
-					<li><a href="jobs.html" class="black">Jobs</a></li>
-					<li><a href="black.html" class="black">Black Page</a></li>
-				</ul>
-			</div>
+		<nav class="navbar" aria-label="Main navigation">
+			<a href="index.html">Darren Cattle</a>
+			<a href="index.html">Home</a>
+			<a href="tools.html" aria-current="page">Tools</a>
+			<a href="jobs.html">Jobs</a>
+			<a href="black.html">Black Page</a>
 		</nav>
 
+		<main>
+			<h1>Text tools</h1>
+			<p>Enter text, choose a function, and apply it to your text.</p>
+
+			<label for="text-input">Your text</label>
+			<textarea id="text-input" placeholder="Type or paste your text here"></textarea>
+
+			<div class="controls">
+				<div>
+					<label for="function-select">Function</label>
+					<select id="function-select">
+						<option value="sort">Sort alphabetically</option>
+						<option value="remove-whitespace">Remove whitespace</option>
+						<option value="uppercase">ALL CAPITAL</option>
+						<option value="lowercase">all lowercase</option>
+					</select>
+				</div>
+				<button id="apply-button" type="button">Apply function</button>
+			</div>
+			<p id="status" role="status" aria-live="polite"></p>
+		</main>
+
+		<script>
+			const textInput = document.getElementById("text-input");
+			const functionSelect = document.getElementById("function-select");
+			const status = document.getElementById("status");
+
+			document.getElementById("apply-button").addEventListener("click", () => {
+				const text = textInput.value;
+
+				switch (functionSelect.value) {
+					case "sort":
+						textInput.value = text.split("\n").sort((a, b) => a.localeCompare(b)).join("\n");
+						break;
+					case "remove-whitespace":
+						textInput.value = text.replace(/\s/g, "");
+						break;
+					case "uppercase":
+						textInput.value = text.toUpperCase();
+						break;
+					case "lowercase":
+						textInput.value = text.toLowerCase();
+						break;
+				}
+
+				status.textContent = "Function applied.";
+			});
+		</script>
 	</body>
 </html>
